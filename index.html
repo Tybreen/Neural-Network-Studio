@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Network Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="kicker">Interactive Machine Learning Visualizer</p>
+          <h1>Neural Network Studio</h1>
+        </div>
+        <div class="topbar-toggles" aria-label="Feature toggles">
+          <button
+            id="accuracyLossToggleBtn"
+            class="weights-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle training accuracy and loss graph"
+          >
+            <span class="weights-toggle-pill" aria-hidden="true">
+              <span class="weights-toggle-knob"></span>
+            </span>
+            <span class="weights-toggle-label">Accuracy/Loss</span>
+            <span class="weights-toggle-text">Off</span>
+          </button>
+          <button
+            id="weightsToggleBtn"
+            class="weights-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle weight sliders and edge intensity"
+          >
+            <span class="weights-toggle-pill" aria-hidden="true">
+              <span class="weights-toggle-knob"></span>
+            </span>
+            <span class="weights-toggle-label">Weight Sliders</span>
+            <span class="weights-toggle-text">Off</span>
+          </button>
+          <button
+            id="architectureToggleBtn"
+            class="weights-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle architecture controls"
+          >
+            <span class="weights-toggle-pill" aria-hidden="true">
+              <span class="weights-toggle-knob"></span>
+            </span>
+            <span class="weights-toggle-label">Architecture</span>
+            <span class="weights-toggle-text">Off</span>
+          </button>
+          <button
+            id="advancedToggleBtn"
+            class="weights-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle advanced controls"
+          >
+            <span class="weights-toggle-pill" aria-hidden="true">
+              <span class="weights-toggle-knob"></span>
+            </span>
+            <span class="weights-toggle-label">Advanced</span>
+            <span class="weights-toggle-text">Off</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="network-panel">
+          <div class="simulation-stage">
+            <div class="graph-badges" id="graphBadges">
+              <p><span>Target:</span><strong id="targetBadge">--</strong></p>
+              <p><span>Decision:</span><strong id="decisionBadge">--</strong></p>
+            </div>
+            <div class="graph-progress" id="graphProgress" aria-live="polite">
+              <p><span>Epoch:</span><strong id="overlayEpochProgress">--</strong></p>
+              <p><span>Sample:</span><strong id="overlaySampleProgress">--</strong></p>
+              <p id="overlayStepRow"><span>Step:</span><strong id="overlayStepProgress">--</strong></p>
+            </div>
+            <div class="input-hover-card" id="inputHoverCard" aria-hidden="true">
+              <p class="hover-title" id="hoverFeatureName">--</p>
+              <p class="hover-row" id="hoverRowOne">
+                <span id="hoverLabelOne">Original</span>
+                <strong id="hoverValueOne">--</strong>
+              </p>
+              <p class="hover-row" id="hoverRowTwo">
+                <span id="hoverLabelTwo">Node Value</span>
+                <strong id="hoverValueTwo">--</strong>
+              </p>
+              <p class="hover-row" id="hoverRowThree">
+                <span id="hoverLabelThree">Activation</span>
+                <strong id="hoverValueThree">--</strong>
+              </p>
+              <p class="hover-row" id="hoverRowFour">
+                <span id="hoverLabelFour">Activation</span>
+                <strong id="hoverValueFour">--</strong>
+              </p>
+            </div>
+            <svg id="networkSvg" viewBox="0 0 1000 560" aria-label="Neural network visualization"></svg>
+          </div>
+          <div class="accuracy-loss-dock panel-dock dock-hidden" id="accuracyLossDock">
+            <div class="panel-dock-header">
+              <h3>Training Accuracy / Loss</h3>
+              <div class="accuracy-loss-legend">
+                <span class="accuracy-loss-legend-item">
+                  <span class="accuracy-loss-swatch swatch-accuracy" aria-hidden="true"></span>
+                  Accuracy
+                </span>
+                <span class="accuracy-loss-legend-item">
+                  <span class="accuracy-loss-swatch swatch-loss" aria-hidden="true"></span>
+                  Loss
+                </span>
+              </div>
+            </div>
+            <div class="accuracy-loss-metrics">
+              <p><span>Latest Accuracy</span><strong id="accuracyCurrentMetric">--</strong></p>
+              <p><span>Latest Loss</span><strong id="accuracyAvgMetric">--</strong></p>
+            </div>
+            <div class="accuracy-chart-wrap">
+              <canvas id="accuracyCanvas" aria-label="Training accuracy and loss chart"></canvas>
+              <div class="accuracy-chart-tooltip" id="accuracyChartTooltip" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="architecture-dock panel-dock dock-hidden" id="architectureDock">
+            <div class="panel-dock-header">
+              <h3>Architecture</h3>
+            </div>
+            <div class="epoch-row">
+              <label for="hiddenLayerCountInput">Hidden Layers</label>
+              <input id="hiddenLayerCountInput" type="number" min="0" max="5" step="1" value="1" />
+            </div>
+            <div class="hidden-layer-sizes" id="hiddenLayerSizes"></div>
+            <div class="hidden-layer-activations" id="hiddenLayerActivations"></div>
+            <div class="output-activation-row">
+              <label>Output Activation</label>
+              <div class="output-activation-chips" id="outputActivationChips" role="group" aria-label="Output activation options"></div>
+              <p class="output-activation-note" id="outputActivationNote">Best activation is selected automatically for this dataset.</p>
+            </div>
+          </div>
+          <div class="weights-dock panel-dock dock-hidden" id="weightsDock">
+            <div class="panel-dock-header">
+              <h3>Weight Sliders</h3>
+            </div>
+            <div class="weights-scroll" id="weightsScroll"></div>
+          </div>
+        </section>
+
+        <aside class="control-panel">
+          <div class="controls">
+            <h2>Simulation Controls</h2>
+            <div class="epoch-row">
+              <label for="speedSelect">Speed</label>
+              <select id="speedSelect">
+                <option value="1">1 - Very Slow</option>
+                <option value="2">2 - Slow</option>
+                <option value="3" selected>3 - Normal</option>
+                <option value="4">4 - Fast</option>
+                <option value="5">5 - Very Fast</option>
+                <option value="6">6 - Max Speed</option>
+              </select>
+            </div>
+            <div class="advanced-controls dock-hidden" id="advancedControls">
+              <div class="epoch-row">
+                <label for="datasetSelect">Dataset</label>
+                <select id="datasetSelect">
+                  <option value="loan_current" selected>Loan Approval (Current)</option>
+                  <option value="iris_template">Iris Flowers (Template A)</option>
+                  <option value="housing_template">Ames Housing Prices (Template B)</option>
+                </select>
+              </div>
+              <div class="epoch-row">
+                <label for="dataAmountSelect">Data Amount</label>
+                <select id="dataAmountSelect">
+                  <option value="10">10</option>
+                  <option value="100">100</option>
+                  <option value="500" selected>500</option>
+                  <option value="1000">1000</option>
+                  <option value="max">Max</option>
+                </select>
+              </div>
+              <div class="epoch-row">
+                <label for="testSplitSelect">Test Split</label>
+                <select id="testSplitSelect">
+                  <option value="5">5%</option>
+                  <option value="10">10%</option>
+                  <option value="20" selected>20%</option>
+                  <option value="50">50%</option>
+                  <option value="75">75%</option>
+                </select>
+              </div>
+              <p class="epoch-display">Data: <strong id="dataSplitMetric">--</strong></p>
+              <div class="epoch-row">
+                <label for="learningRateSelect">Learning Rate</label>
+                <select id="learningRateSelect">
+                  <option value="0.03">1 - Very Low (0.03)</option>
+                  <option value="0.1">2 - Low (0.10)</option>
+                  <option value="0.3" selected>3 - Recommended (0.30)</option>
+                  <option value="0.6">4 - High (0.60)</option>
+                  <option value="1.2">5 - Dangerous (1.20)</option>
+                </select>
+              </div>
+              <div class="epoch-row">
+                <label for="epochInput">Epochs</label>
+                <input id="epochInput" type="number" min="1" max="10000" step="1" value="1" />
+              </div>
+              <p class="epoch-display">Epochs Completed: <strong id="epochMetric">0</strong></p>
+            </div>
+            <div class="button-groups">
+              <div class="button-row group-train">
+                <button id="trainBtn" type="button">Train Network</button>
+                <button id="trainOneBtn" type="button">Train One Sample</button>
+                <button id="trainLayerBtn" type="button">Train by Layer Step</button>
+              </div>
+              <div class="button-row group-infer">
+                <button id="inferenceBtn" type="button">Run Inference</button>
+                <button id="inferOneBtn" type="button">Run One Inference Sample</button>
+                <button id="inferLayerBtn" type="button">Run Inference Layer Step</button>
+              </div>
+              <div class="button-row group-system">
+                <button id="resetBtn" type="button">Randomize</button>
+                <button id="stopBtn" type="button">Stop</button>
+              </div>
+            </div>
+            <div class="run-status-card" id="runStatusCard" tabindex="0">
+              <p><span>Run Status</span><strong id="runStatusMetric">Idle</strong></p>
+              <div class="run-status-tooltip" id="runStatusTooltip" role="status" aria-live="polite">Idle</div>
+            </div>
+            <section class="collapsible-section" id="resultsSection">
+              <div class="collapsible-header">
+                <h3>Results Panel</h3>
+                <button
+                  id="resultsCollapseBtn"
+                  class="section-collapse-btn"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="resultsSectionBody"
+                >
+                  Collapse
+                </button>
+              </div>
+              <div class="collapsible-body" id="resultsSectionBody">
+                <div class="inference-card">
+                  <div class="inference-card-header">
+                    <h3>Inference Metrics</h3>
+                    <button id="resetInferenceBtn" class="mini-reset-btn" type="button">Reset Metrics</button>
+                  </div>
+                  <ul>
+                    <li id="inferRowOne"><span id="inferLabelOne">Correct / Total</span><strong id="inferCorrectMetric">--</strong></li>
+                    <li id="inferRowTwo"><span id="inferLabelTwo">Accuracy</span><strong id="inferAccuracyMetric">--</strong></li>
+                    <li id="inferRowThree"><span id="inferLabelThree">Precision</span><strong id="inferPrecisionMetric">--</strong></li>
+                    <li id="inferRowFour"><span id="inferLabelFour">Recall</span><strong id="inferRecallMetric">--</strong></li>
+                    <li id="inferRowFive"><span id="inferLabelFive">F1 Score</span><strong id="inferF1Metric">--</strong></li>
+                  </ul>
+                </div>
+                <div class="confusion-matrix-card dock-hidden" id="confusionMatrixCard">
+                  <div class="confusion-matrix-header">
+                    <h3>Confusion Matrix</h3>
+                    <p>Actual Rows × Predicted Columns</p>
+                  </div>
+                  <p class="confusion-matrix-empty" id="confusionMatrixEmpty">Run inference to populate the matrix.</p>
+                  <div class="confusion-matrix-scroll">
+                    <table class="confusion-matrix-table" id="confusionMatrixTable" aria-label="Confusion matrix"></table>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
