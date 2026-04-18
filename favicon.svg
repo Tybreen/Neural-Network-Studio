@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#1B2A41" />
+    </linearGradient>
+    <linearGradient id="w" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" />
+
+  <!-- Fully connected layers: 3 input -> 4 hidden -> 2 output -->
+  <g fill="none" stroke="url(#w)" stroke-width="1.8" stroke-linecap="round" opacity="0.95">
+    <!-- Input to hidden -->
+    <line x1="14" y1="14" x2="32" y2="10" />
+    <line x1="14" y1="14" x2="32" y2="24" />
+    <line x1="14" y1="14" x2="32" y2="40" />
+    <line x1="14" y1="14" x2="32" y2="54" />
+    <line x1="14" y1="32" x2="32" y2="10" />
+    <line x1="14" y1="32" x2="32" y2="24" />
+    <line x1="14" y1="32" x2="32" y2="40" />
+    <line x1="14" y1="32" x2="32" y2="54" />
+    <line x1="14" y1="50" x2="32" y2="10" />
+    <line x1="14" y1="50" x2="32" y2="24" />
+    <line x1="14" y1="50" x2="32" y2="40" />
+    <line x1="14" y1="50" x2="32" y2="54" />
+    <!-- Hidden to output -->
+    <line x1="32" y1="10" x2="50" y2="20" />
+    <line x1="32" y1="10" x2="50" y2="44" />
+    <line x1="32" y1="24" x2="50" y2="20" />
+    <line x1="32" y1="24" x2="50" y2="44" />
+    <line x1="32" y1="40" x2="50" y2="20" />
+    <line x1="32" y1="40" x2="50" y2="44" />
+    <line x1="32" y1="54" x2="50" y2="20" />
+    <line x1="32" y1="54" x2="50" y2="44" />
+  </g>
+
+  <g fill="#F8FAFC">
+    <circle cx="14" cy="14" r="3.1" />
+    <circle cx="14" cy="32" r="3.1" />
+    <circle cx="14" cy="50" r="3.1" />
+    <circle cx="32" cy="10" r="3.1" />
+    <circle cx="32" cy="24" r="3.1" />
+    <circle cx="32" cy="40" r="3.1" />
+    <circle cx="32" cy="54" r="3.1" />
+    <circle cx="50" cy="20" r="3.1" />
+    <circle cx="50" cy="44" r="3.1" />
+  </g>
+</svg>

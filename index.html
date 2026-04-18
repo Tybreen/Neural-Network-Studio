@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Neural Network Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -159,6 +161,14 @@
           <div class="controls">
             <h2>Simulation Controls</h2>
             <div class="epoch-row">
+              <label for="datasetSelect">Dataset</label>
+              <select id="datasetSelect">
+                <option value="loan_current" selected>Loan Approval</option>
+                <option value="iris_template">Iris Flowers</option>
+                <option value="housing_template">Ames Housing Prices</option>
+              </select>
+            </div>
+            <div class="epoch-row">
               <label for="speedSelect">Speed</label>
               <select id="speedSelect">
                 <option value="1">1 - Very Slow</option>
@@ -170,14 +180,6 @@
               </select>
             </div>
             <div class="advanced-controls dock-hidden" id="advancedControls">
-              <div class="epoch-row">
-                <label for="datasetSelect">Dataset</label>
-                <select id="datasetSelect">
-                  <option value="loan_current" selected>Loan Approval (Current)</option>
-                  <option value="iris_template">Iris Flowers (Template A)</option>
-                  <option value="housing_template">Ames Housing Prices (Template B)</option>
-                </select>
-              </div>
               <div class="epoch-row">
                 <label for="dataAmountSelect">Data Amount</label>
                 <select id="dataAmountSelect">

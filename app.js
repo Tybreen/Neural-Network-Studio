@@ -1296,11 +1296,18 @@ function rebuildDatasetSamples() {
   return { selectedAmount: normalizedAmount, totalRequested, totalUsed, trainCount, testCount };
 }
 
+function stripTrailingParentheticalLabel(text) {
+  return String(text ?? "").replace(/\s*\([^()]*\)\s*$/, "").trim();
+}
+
 function initializeDatasetControls() {
   if (!datasetSelect || !dataAmountSelect || !testSplitSelect) {
     return;
   }
 
+  Array.from(datasetSelect.options).forEach((option) => {
+    option.textContent = stripTrailingParentheticalLabel(option.textContent);
+  });
   datasetSelect.value = activeDatasetId;
   dataAmountSelect.value = String(selectedDataAmount);
   testSplitSelect.value = String(selectedTestSplitPct);
